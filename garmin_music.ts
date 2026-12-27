@@ -81,7 +81,9 @@ export function sanitizeFilename(value: string): string {
     .replace(/^\d+(?:-\d+)?(?:\s*[-.]\s*|\s+)/, "")
     .trim()
     .replace(/[^a-zA-Z0-9 _-]/g, "_")
-    .replace(/_+/g, "_");
+    .replace(/\s*_\s*/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/[-_]+$/, "");
   const safeExtension = replaceGermanUmlauts(extension).replace(/[^a-zA-Z0-9_.-]/g, "_");
   return `${safeStem || "Music"}${safeExtension}`;
 }
@@ -194,6 +196,7 @@ export async function processPlaylist(
     if (!line) continue;
 
     if (line.startsWith("#")) {
+      if (line === "#EXTM3U") continue;
       destinationEntries.push(line);
       continue;
     }
