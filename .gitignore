@@ -1,0 +1,6 @@
+# don't commit our music files!
+GARMIN/Music/
+
+node_modules
+dist
+package-lock.json

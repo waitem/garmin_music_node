@@ -1,0 +1,21 @@
+{
+  "name": "garmin-music-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "garmin-music": "./dist/garmin_music.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build --silent && node dist/garmin_music.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
