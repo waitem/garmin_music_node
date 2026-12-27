@@ -80,7 +80,8 @@ export function sanitizeFilename(value: string): string {
     .trim()
     .replace(/^\d+(?:-\d+)?(?:\s*[-.]\s*|\s+)/, "")
     .trim()
-    .replace(/[^a-zA-Z0-9 _-]/g, "_");
+    .replace(/[^a-zA-Z0-9 _-]/g, "_")
+    .replace(/_+/g, "_");
   const safeExtension = replaceGermanUmlauts(extension).replace(/[^a-zA-Z0-9_.-]/g, "_");
   return `${safeStem || "Music"}${safeExtension}`;
 }

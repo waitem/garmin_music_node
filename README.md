@@ -7,7 +7,7 @@ It uses the name of the playlist file (Excluding the .m3u part) as the name of t
 
 It takes each music file listed in the playlist and does two things:
 1. It ensures that the bitrate is at or under 320kbps. If it is higher, it will make a system call to ffmpeg to create a new file with 320kbps and copy all meta data and album artwork from the source to the new file
-2. Remove a track number or a disk-track prefix from the beginning of the filename when followed by a space, hyphen, or period, such as `06 Haddaway.mp3`, `01-Song.mp3`, `01 - Song.mp3`, `01. Song.mp3`, or `1-06 Song.mp3`. Replace any German umlaut characters with their 'long' non-umlaut version. Spaces are allowed in MP3 filenames, but consecutive whitespace is collapsed to a single space. Replace any characters that are not a-z, A-Z, 0-9, spaces, `_`, or `-` in the filename with an underscore.
+2. Remove a track number or a disk-track prefix from the beginning of the filename when followed by a space, hyphen, or period, such as `06 Haddaway.mp3`, `01-Song.mp3`, `01 - Song.mp3`, `01. Song.mp3`, or `1-06 Song.mp3`. Replace any German umlaut characters with their 'long' non-umlaut version. Spaces are allowed in MP3 filenames, but consecutive whitespace is collapsed to a single space. Replace any characters that are not a-z, A-Z, 0-9, spaces, `_`, or `-` in the filename with an underscore, then collapse consecutive underscores to a single underscore.
 Create a new .m3u8 playlist in the destination directory with the updated filenames and path, relative to GARMIN/, so starting with Music/
 
 ## Usage
