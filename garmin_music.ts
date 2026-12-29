@@ -85,7 +85,7 @@ export function sanitizeFilename(value: string): string {
     .replace(/_+/g, "_")
     .replace(/[-_]+$/, "");
   const safeExtension = replaceGermanUmlauts(extension).replace(/[^a-zA-Z0-9_.-]/g, "_");
-  return `${safeStem || "Music"}${safeExtension}`;
+  return `${safeStem || "Music"}${safeExtension}`.toLowerCase();
 }
 
 async function probeBitrate(filePath: string): Promise<number | undefined> {
@@ -178,8 +178,8 @@ export async function processPlaylist(
   await ensureCommands(dryRun ? ["ffprobe"] : ["ffmpeg", "ffprobe"]);
 
   const playlistDirectory = path.dirname(absolutePlaylist);
-  const playlistName = path.basename(absolutePlaylist, ".m3u");
-  const musicDirectory = path.join(projectDirectory, "GARMIN", "Music", sanitizeFilename(playlistName));
+  const playlistName = path.basename(absolutePlaylist, path.extname(absolutePlaylist));
+  const musicDirectory = path.join(projectDirectory, "GARMIN", "Music", playlistName);
   if (!dryRun) {
     await mkdir(musicDirectory, { recursive: true });
   } else {
